@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Story Craft</title>
+
+  <style>
+
+    *{
+      box-sizing:border-box;
+      margin:0;
+      padding:0;
+      font-family:Arial,sans-serif;
+    }
+
+    body{
+      background:#f6f2ff;
+      color:#222;
+    }
+
+    header{
+      background:linear-gradient(135deg,#5b2cff,#9b5cff);
+      color:white;
+      padding:25px 8%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      flex-wrap:wrap;
+      gap:15px;
+    }
+
+    header h1{
+      font-size:32px;
+    }
+
+    nav a{
+      color:white;
+      text-decoration:none;
+      margin-left:18px;
+      font-weight:bold;
+    }
+
+    .hero{
+      padding:70px 8%;
+      text-align:center;
+      background:white;
+    }
+
+    .hero h2{
+      font-size:42px;
+      margin-bottom:15px;
+      color:#4320b8;
+    }
+
+    .hero p{
+      font-size:18px;
+      max-width:700px;
+      margin:auto;
+      line-height:1.6;
+      color:#555;
+    }
+
+    .container{
+      width:85%;
+      max-width:1100px;
+      margin:35px auto;
+    }
+
+    .section-title{
+      margin-bottom:18px;
+      color:#4320b8;
+      font-size:28px;
+    }
+
+    .form-box{
+      background:white;
+      padding:25px;
+      border-radius:18px;
+      box-shadow:0 8px 20px rgba(0,0,0,0.08);
+      margin-bottom:35px;
+    }
+
+    .form-box input,
+    .form-box textarea{
+      width:100%;
+      padding:14px;
+      margin-bottom:15px;
+      border:1px solid #ccc;
+      border-radius:10px;
+      font-size:16px;
+    }
+
+    .form-box textarea{
+      min-height:170px;
+      resize:vertical;
+    }
+
+    .form-box button,
+    .read-btn,
+    .delete-btn{
+      border:none;
+      padding:12px 20px;
+      border-radius:10px;
+      cursor:pointer;
+      font-weight:bold;
+      font-size:15px;
+    }
+
+    .form-box button{
+      background:#5b2cff;
+      color:white;
+    }
+
+    .form-box button:hover{
+      background:#4320b8;
+    }
+
+    .search-box{
+      margin-bottom:25px;
+    }
+
+    .search-box input{
+      width:100%;
+      padding:14px;
+      border:1px solid #bbb;
+      border-radius:12px;
+      font-size:16px;
+    }
+
+    .stories-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:20px;
+    }
+
+    .story-card{
+      background:white;
+      padding:22px;
+      border-radius:18px;
+      box-shadow:0 8px 20px rgba(0,0,0,0.08);
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      min-height:230px;
+    }
+
+    .story-card h3{
+      color:#4320b8;
+      margin-bottom:8px;
+    }
+
+    .story-card .author{
+      color:#777;
+      font-size:14px;
+      margin-bottom:12px;
+    }
+
+    .story-card p{
+      color:#444;
+      line-height:1.5;
+    }
+
+    .card-buttons{
+      margin-top:18px;
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+
+    .read-btn{
+      background:#23a455;
+      color:white;
+    }
+
+    .delete-btn{
+      background:#e63946;
+      color:white;
+    }
+
+    .modal{
+      display:none;
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,0.6);
+      justify-content:center;
+      align-items:center;
+      padding:20px;
+    }
+
+    .modal-content{
+      background:white;
+      width:90%;
+      max-width:700px;
+      max-height:85vh;
+      overflow-y:auto;
+      padding:28px;
+      border-radius:18px;
+      position:relative;
+    }
+
+    .close{
+      position:absolute;
+      right:20px;
+      top:15px;
+      font-size:28px;
+      cursor:pointer;
+      color:#e63946;
+    }
+
+    footer{
+      text-align:center;
+      padding:25px;
+      margin-top:40px;
+      background:#22144d;
+      color:white;
+    }
+
+    @media (max-width:600px){
+
+      header{
+        text-align:center;
+        justify-content:center;
+      }
+
+      nav a{
+        margin:0 8px;
+      }
+
+      .hero h2{
+        font-size:31px;
+      }
+
+      .container{
+        width:92%;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>Story Craft</h1>
+
+    <nav>
+      <a href="#write">Write Story</a>
+      <a href="#stories">Stories</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+
+    <h2>
+      Write, Upload, and Share Your Stories
+    </h2>
+
+    <p>
+      Story Craft is a simple place where people can write their own stories,
+      publish them on the website, and let other readers discover and enjoy them.
+    </p>
+
+  </section>
+
+  <main class="container">
+
+    <section id="write">
+
+      <h2 class="section-title">
+        Upload Your Story
+      </h2>
+
+      <div class="form-box">
+
+        <input
+          type="text"
+          id="storyTitle"
+          placeholder="Story Title"
+        />
+
+        <input
+          type="text"
+          id="authorName"
+          placeholder="Author Name"
+        />
+
+        <textarea
+          id="storyText"
+          placeholder="Write your story here..."
+        ></textarea>
+
+        <button onclick="addStory()">
+          Publish Story
+        </button>
+
+      </div>
+
+    </section>
+
+    <section id="stories">
+
+      <h2 class="section-title">
+        Published Stories
+      </h2>
+
+      <div class="search-box">
+
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Search by title or author..."
+          onkeyup="displayStories()"
+        />
+
+      </div>
+
+      <div
+        class="stories-grid"
+        id="storiesList"
+      ></div>
+
+    </section>
+
+  </main>
+
+  <div class="modal" id="storyModal">
+
+    <div class="modal-content">
+
+      <span
+        class="close"
+        onclick="closeModal()"
+      >
+        &times;
+      </span>
+
+      <h2 id="modalTitle"></h2>
+
+      <p
+        id="modalAuthor"
+        style="color:#777;margin:10px 0 20px;"
+      ></p>
+
+      <p
+        id="modalText"
+        style="line-height:1.7;"
+      ></p>
+
+    </div>
+
+  </div>
+
+  <footer>
+    <p>
+      &copy; 2026 Story Craft. All Rights Reserved.
+    </p>
+  </footer>
+
+  <script>
+
+    let stories = [];
+
+    async function loadStories(){
+
+      const res =
+        await fetch(
+          "http://localhost:5000/stories"
+        );
+
+      stories = await res.json();
+
+      displayStories();
+    }
+
+    async function addStory(){
+
+      const title =
+        document
+        .getElementById("storyTitle")
+        .value
+        .trim();
+
+      const author =
+        document
+        .getElementById("authorName")
+        .value
+        .trim();
+
+      const text =
+        document
+        .getElementById("storyText")
+        .value
+        .trim();
+
+      if(
+        title === "" ||
+        author === "" ||
+        text === ""
+      ){
+
+        alert(
+          "Please fill in all fields before publishing your story."
+        );
+
+        return;
+      }
+
+      await fetch(
+        "http://localhost:5000/stories",
+        {
+
+          method:"POST",
+
+          headers:{
+            "Content-Type":"application/json"
+          },
+
+          body:JSON.stringify({
+            title,
+            author,
+            text
+          })
+        }
+      );
+
+      document.getElementById("storyTitle").value = "";
+      document.getElementById("authorName").value = "";
+      document.getElementById("storyText").value = "";
+
+      alert(
+        "Your story has been published successfully!"
+      );
+
+      loadStories();
+    }
+
+    function displayStories(){
+
+      const storiesList =
+        document.getElementById("storiesList");
+
+      const searchValue =
+        document
+        .getElementById("searchInput")
+        .value
+        .toLowerCase();
+
+      storiesList.innerHTML = "";
+
+      const filteredStories =
+        stories.filter(story =>
+
+          story.title
+          .toLowerCase()
+          .includes(searchValue)
+
+          ||
+
+          story.author
+          .toLowerCase()
+          .includes(searchValue)
+        );
+
+      if(filteredStories.length === 0){
+
+        storiesList.innerHTML =
+          "<p>No stories found.</p>";
+
+        return;
+      }
+
+      filteredStories.forEach((story,index)=>{
+
+        const shortText =
+
+          story.text.length > 120
+
+          ?
+
+          story.text.substring(0,120) + "..."
+
+          :
+
+          story.text;
+
+        storiesList.innerHTML += `
+
+          <div class="story-card">
+
+            <div>
+
+              <h3>${story.title}</h3>
+
+              <p class="author">
+                By ${story.author}
+              </p>
+
+              <p>${shortText}</p>
+
+            </div>
+
+            <div class="card-buttons">
+
+              <button
+                class="read-btn"
+                onclick="readStory(${index})"
+              >
+                Read More
+              </button>
+
+              <button
+                class="delete-btn"
+                onclick="deleteStory('${story._id}')"
+              >
+                Delete
+              </button>
+
+            </div>
+
+          </div>
+        `;
+      });
+    }
+
+    function readStory(index){
+
+      document.getElementById("modalTitle").innerText =
+        stories[index].title;
+
+      document.getElementById("modalAuthor").innerText =
+        "By " + stories[index].author;
+
+      document.getElementById("modalText").innerText =
+        stories[index].text;
+
+      document.getElementById("storyModal").style.display =
+        "flex";
+    }
+
+    function closeModal(){
+
+      document.getElementById("storyModal").style.display =
+        "none";
+    }
+
+    async function deleteStory(id){
+
+      const confirmDelete = confirm(
+        "Are you sure you want to delete this story?"
+      );
+
+      if(confirmDelete){
+
+        await fetch(
+          `http://localhost:5000/stories/${id}`,
+          {
+            method:"DELETE"
+          }
+        );
+
+        loadStories();
+      }
+    }
+
+    window.onclick = function(event){
+
+      const modal =
+        document.getElementById("storyModal");
+
+      if(event.target === modal){
+        closeModal();
+      }
+    };
+
+    loadStories();
+
+  </script>
+
+</body>
+</html>
